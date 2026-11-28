@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Acapulco · Vive la Perla del Pacífico</title>
+<style>
+/* ===== COLORES (paleta verde y negro) ===== */
+:root{
+  color-scheme:dark;
+  --negro:#050805; --negro2:#0c120d; --panel:#111a13;
+  --verde:#22e07a; --verde2:#0fa958; --verde-osc:#0a5c34;
+  --texto:#e8f5ec; --suave:#9db8a6;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--negro);color:var(--texto);font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;line-height:1.6}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.15}
+section{padding:80px 6%}
+.titulo{font-size:clamp(1.8rem,4vw,2.8rem);margin-bottom:10px}
+.titulo span{color:var(--verde)}
+.sub{color:var(--suave);max-width:640px;margin-bottom:36px}
+
+/* ===== MENÚ ===== */
+nav{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:14px 6%;background:rgba(5,8,5,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--verde-osc)}
+.logo{font-family:Georgia,serif;font-size:1.3rem;color:var(--verde);font-weight:bold}
+nav ul{display:flex;gap:22px;list-style:none}
+nav a{color:var(--texto);text-decoration:none;font-size:.95rem}
+nav a:hover{color:var(--verde)}
+
+/* ===== PORTADA ===== */
+.hero{min-height:88vh;display:flex;flex-direction:column;justify-content:center;background:radial-gradient(circle at 75% 30%,rgba(34,224,122,.28),transparent 45%),radial-gradient(circle at 10% 90%,rgba(15,169,88,.2),transparent 40%),var(--negro)}
+.hero h1{font-size:clamp(2.4rem,7vw,5rem);max-width:820px}
+.hero h1 span{color:var(--verde)}
+.hero p{max-width:560px;color:var(--suave);margin:20px 0 30px;font-size:1.1rem}
+.btn{display:inline-block;background:var(--verde);color:var(--negro);border:0;padding:13px 28px;border-radius:40px;font-weight:bold;font-size:1rem;cursor:pointer;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(34,224,122,.4)}
+.btn.out{background:transparent;color:var(--verde);border:2px solid var(--verde);margin-left:10px}
+
+/* ===== POR QUÉ ACAPULCO ===== */
+.razones{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}
+.razon{background:var(--panel);border:1px solid var(--verde-osc);border-radius:16px;padding:26px;text-align:center}
+.razon b{display:block;font-size:2.4rem;color:var(--verde);font-family:Georgia,serif}
+.razon small{color:var(--suave)}
+
+/* ===== LUGARES ===== */
+.filtros{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px}
+.filtro{background:var(--panel);color:var(--texto);border:1px solid var(--verde-osc);padding:8px 18px;border-radius:30px;cursor:pointer}
+.filtro.activo,.filtro:hover{background:var(--verde);color:var(--negro)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:22px}
+.tarjeta{background:var(--panel);border:1px solid var(--verde-osc);border-radius:18px;overflow:hidden;transition:transform .25s,border-color .25s}
+.tarjeta:hover{transform:translateY(-6px);border-color:var(--verde)}
+.foto{height:150px;display:flex;align-items:center;justify-content:center;font-size:4rem;background:linear-gradient(135deg,var(--verde-osc),var(--negro2))}
+.cuerpo{padding:20px}
+.cuerpo h3{font-size:1.25rem;margin-bottom:6px}
+.etiqueta{font-size:.75rem;color:var(--verde);text-transform:uppercase;letter-spacing:1px}
+.cuerpo p{color:var(--suave);font-size:.95rem;margin:8px 0 14px}
+.link{background:none;border:0;color:var(--verde);cursor:pointer;font-weight:bold;font-size:.95rem}
+.extra{display:none;color:var(--texto);font-size:.92rem;border-top:1px solid var(--verde-osc);padding-top:10px;margin-bottom:10px}
+.tarjeta.abierta .extra{display:block}
+.estrellas{color:var(--verde);letter-spacing:2px}
+
+/* ===== BANNER CONVENCER ===== */
+.banner{text-align:center;background:linear-gradient(135deg,var(--verde-osc),var(--negro2));border-top:1px solid var(--verde);border-bottom:1px solid var(--verde)}
+.banner h2{font-size:clamp(1.8rem,4vw,2.8rem);max-width:760px;margin:0 auto 18px}
+.banner p{color:var(--texto);max-width:600px;margin:0 auto 26px}
+
+/* ===== VENTANA DE RESERVA ===== */
+.fondo{position:fixed;inset:0;background:rgba(0,0,0,.8);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+.fondo.ver{display:flex}
+.modal{background:var(--negro2);border:1px solid var(--verde);border-radius:20px;padding:28px;width:100%;max-width:460px;max-height:92vh;overflow:auto}
+.modal h3{color:var(--verde);margin-bottom:4px;font-size:1.5rem}
+label{display:block;font-size:.85rem;color:var(--suave);margin:14px 0 4px}
+input,select{width:100%;padding:11px;border-radius:10px;border:1px solid var(--verde-osc);background:var(--negro);color:var(--texto);font-size:1rem}
+input:focus,select:focus{outline:2px solid var(--verde)}
+.fila{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.total{margin:18px 0;padding:12px;border-radius:10px;background:var(--panel);color:var(--verde);text-align:center;font-weight:bold}
+.error{color:#ff7b7b;font-size:.85rem;min-height:1.2em;margin-bottom:6px}
+.cerrar{float:right;background:none;border:0;color:var(--suave);font-size:1.6rem;cursor:pointer}
+.ok{text-align:center;padding:10px 0}
+.ok .check{font-size:3.5rem}
+
+footer{text-align:center;padding:30px 6%;color:var(--suave);font-size:.85rem;border-top:1px solid var(--verde-osc)}
+@media(max-width:700px){nav ul{display:none}.btn.out{margin:12px 0 0}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">ACAPULCO</div>
+  <ul>
+    <li><a href="#porque">¿Por qué ir?</a></li>
+    <li><a href="#lugares">Lugares</a></li>
+    <li><a href="#hoteles">Hoteles</a></li>
+  </ul>
+</nav>
+
+<!-- PORTADA -->
+<header class="hero">
+  <h1>Tu próxima historia empieza en <span>Acapulco</span></h1>
+  <p>Sol todo el año, bahía de postal, gastronomía de mar y noches que no quieres que terminen. La Perla del Pacífico te está esperando.</p>
+  <div><a class="btn" href="#hoteles">Reserva tu hotel</a><a class="btn out" href="#lugares">Descubre los lugares</a></div>
+</header>
+
+<!-- RAZONES -->
+<section id="porque">
+  <h2 class="titulo">¿Por qué <span>Acapulco</span>?</h2>
+  <p class="sub">Porque pocos destinos reúnen tanto en un solo lugar. Esto es lo que te espera:</p>
+  <div class="razones">
+    <div class="razon"><b>🌞</b>Clima cálido casi todo el año<br><small>Playa cuando quieras</small></div>
+    <div class="razon"><b>🌊</b>Una de las bahías más famosas del mundo<br><small>Historia de cine y glamour</small></div>
+    <div class="razon"><b>🍤</b>Mariscos frescos y cocina guerrerense<br><small>Pescado zarandeado, ceviche, pozole</small></div>
+    <div class="razon"><b>🎉</b>Vida nocturna legendaria<br><small>Música, antros y malecón</small></div>
+    <div class="razon"><b>🏝️</b>Playas para todos los gustos<br><small>Tranquilas, familiares o de fiesta</small></div>
+  </div>
+</section>
+
+<!-- LUGARES -->
+<section id="lugares" style="background:var(--negro2)">
+  <h2 class="titulo">Los lugares más <span>visitados</span></h2>
+  <p class="sub">Toca una tarjeta para conocer más detalles y filtra por el tipo de experiencia que buscas.</p>
+  <div class="filtros" id="filtros">
+    <button class="filtro activo" data-f="todos">Todos</button>
+    <button class="filtro" data-f="playa">Playas</button>
+    <button class="filtro" data-f="cultura">Cultura</button>
+    <button class="filtro" data-f="aventura">Aventura</button>
+  </div>
+  <div class="grid" id="lugaresGrid"></div>
+</section>
+
+<!-- BANNER -->
+<section class="banner">
+  <h2>Mereces unas vacaciones que sí recuerdes</h2>
+  <p>Deja atrás la rutina. Cada atardecer en la bahía es un recordatorio de por qué Acapulco ha enamorado a viajeros por generaciones. Elige tu hotel y asegura tu lugar.</p>
+  <a class="btn" href="#hoteles">Ver hoteles ahora</a>
+</section>
+
+<!-- HOTELES -->
+<section id="hoteles">
+  <h2 class="titulo">Hoteles de <span>5 estrellas</span></h2>
+  <p class="sub">Elige tu hotel y reserva directamente con él. Completa tus fechas y listo.</p>
+  <div class="grid" id="hotelesGrid"></div>
+</section>
+
+<footer>Proyecto escolar · Información turística de Acapulco, Guerrero · Hecho con ♥ y mucho verde</footer>
+
+<!-- VENTANA DE RESERVA -->
+<div class="fondo" id="fondo">
+  <div class="modal" id="modal"></div>
+</div>
+
+<script>
+/* ===== DATOS: aquí puedes agregar o editar lugares y hoteles ===== */
+var lugares = [
+  {n:"La Quebrada", e:"🌊", t:"cultura", d:"Los famosos clavadistas se lanzan desde más de 35 metros de altura. Un espectáculo único.", x:"Los saltos se hacen varias veces al día y de noche con antorchas. Llega con tiempo para tener buen lugar."},
+  {n:"Playa Condesa", e:"🏖️", t:"playa", d:"La playa más animada de la Costera, ideal para convivir, comer y divertirse.", x:"Cerca de restaurantes, bares y de la zona hotelera. Perfecta para ver el ambiente acapulqueño."},
+  {n:"Caleta y Caletilla", e:"🐠", t:"playa", d:"Playas tranquilas y familiares con aguas suaves, rodeadas de tradición.", x:"Desde aquí salen lanchas hacia la isla La Roqueta. Ideal para ir con niños."},
+  {n:"Fuerte de San Diego", e:"🏰", t:"cultura", d:"Fortaleza histórica del siglo XVII que hoy es un museo de historia.", x:"Cuenta la historia del puerto, el comercio con Asia y la época virreinal."},
+  {n:"Isla La Roqueta", e:"🤿", t:"aventura", d:"Snorkel, buceo y paseos en lancha con fondo de cristal.", x:"Aguas transparentes y vida marina. Es una excursión corta desde Caleta."},
+  {n:"Parque Papagayo", e:"🌴", t:"aventura", d:"Un gran parque frente al mar con tirolesa, áreas verdes y diversión.", x:"Espacio para pasear, hacer ejercicio y disfrutar en familia en pleno centro turístico."},
+  {n:"Puerto Marqués", e:"⛵", t:"playa", d:"Bahía protegida para deportes acuáticos, comida de mar y relax.", x:"Puedes practicar esquí acuático, paseos en banana y comer frente al mar."},
+  {n:"Zócalo y Catedral", e:"⛪", t:"cultura", d:"El corazón del puerto: plaza, cafés, comercio y mucha vida local.", x:"Excelente para probar antojitos, caminar y conocer la cultura de Acapulco."}
+];
+
+var hoteles = [
+  {n:"Las Brisas Acapulco", e:"🏨", d:"Famoso por sus habitaciones con alberca privada y vistas espectaculares sobre la bahía.", x:"Icono del glamour acapulqueño, rodeado de naturaleza y miradores."},
+  {n:"Banyan Tree Cabo Marqués", e:"🌿", d:"Villas de lujo con spa, vistas al Pacífico y mucha privacidad.", x:"Ideal para parejas y escapadas de descanso total."},
+  {n:"Fairmont Acapulco Princess", e:"🌺", d:"Resort frente al mar con albercas, jardines y amplias áreas para toda la familia.", x:"Perfecto si quieres todo en un solo lugar: playa, alberca y restaurantes."},
+  {n:"Hotel Encanto", e:"✨", d:"Hotel boutique con ambiente íntimo, diseño elegante y vista a la bahía.", x:"Para quienes buscan un trato personalizado y tranquilidad."}
+];
+
+/* ===== LUGARES: dibujar tarjetas ===== */
+var gridL = document.getElementById("lugaresGrid");
+function dibujarLugares(filtro){
+  gridL.innerHTML = "";
+  lugares.forEach(function(l){
+    if(filtro !== "todos" && l.t !== filtro) return;
+    var c = document.createElement("div");
+    c.className = "tarjeta";
+    c.innerHTML = '<div class="foto">'+l.e+'</div><div class="cuerpo"><span class="etiqueta">'+l.t+'</span><h3>'+l.n+'</h3><p>'+l.d+'</p><div class="extra">'+l.x+'</div><button class="link">Ver más +</button></div>';
+    c.querySelector(".link").onclick = function(){
+      c.classList.toggle("abierta");
+      this.textContent = c.classList.contains("abierta") ? "Ver menos −" : "Ver más +";
+    };
+    gridL.appendChild(c);
+  });
+}
+dibujarLugares("todos");
+document.querySelectorAll(".filtro").forEach(function(b){
+  b.onclick = function(){
+    document.querySelectorAll(".filtro").forEach(function(x){x.classList.remove("activo")});
+    b.classList.add("activo");
+    dibujarLugares(b.dataset.f);
+  };
+});
+
+/* ===== HOTELES: dibujar tarjetas ===== */
+var gridH = document.getElementById("hotelesGrid");
+hoteles.forEach(function(h, i){
+  var c = document.createElement("div");
+  c.className = "tarjeta";
+  c.innerHTML = '<div class="foto">'+h.e+'</div><div class="cuerpo"><div class="estrellas">★★★★★</div><h3>'+h.n+'</h3><p>'+h.d+'</p><div class="extra" style="display:block">'+h.x+'</div><button class="btn">Reservar</button></div>';
+  c.querySelector(".btn").onclick = function(){ abrirReserva(i); };
+  gridH.appendChild(c);
+});
+
+/* ===== VENTANA DE RESERVA ===== */
+var fondo = document.getElementById("fondo");
+var modal = document.getElementById("modal");
+var hoy = new Date().toISOString().slice(0,10);
+
+function abrirReserva(i){
+  var h = hoteles[i];
+  modal.innerHTML =
+    '<button class="cerrar" id="x" aria-label="Cerrar">×</button>'+
+    '<h3>Reservar en '+h.n+'</h3><div class="estrellas">★★★★★</div>'+
+    '<label>Nombre completo</label><input id="nom" placeholder="Tu nombre">'+
+    '<label>Correo electrónico</label><input id="mail" type="email" placeholder="correo@ejemplo.com">'+
+    '<div class="fila"><div><label>Llegada</label><input id="ent" type="date" min="'+hoy+'"></div>'+
+    '<div><label>Salida</label><input id="sal" type="date" min="'+hoy+'"></div></div>'+
+    '<div class="fila"><div><label>Huéspedes</label><select id="hue"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div>'+
+    '<div><label>Habitación</label><select id="hab"><option>Estándar</option><option>Vista al mar</option><option>Suite</option></select></div></div>'+
+    '<div class="total" id="noches">Elige tus fechas</div>'+
+    '<div class="error" id="err"></div>'+
+    '<button class="btn" style="width:100%" id="enviar">Confirmar reservación</button>';
+  fondo.classList.add("ver");
+  document.getElementById("x").onclick = cerrar;
+  document.getElementById("ent").onchange = calcular;
+  document.getElementById("sal").onchange = calcular;
+  document.getElementById("enviar").onclick = function(){ enviar(h); };
+}
+
+function calcular(){
+  var a = document.getElementById("ent").value, b = document.getElementById("sal").value;
+  var t = document.getElementById("noches");
+  if(!a || !b){ t.textContent = "Elige tus fechas"; return 0; }
+  var n = Math.round((new Date(b) - new Date(a)) / 86400000);
+  t.textContent = n > 0 ? "Estancia: " + n + (n === 1 ? " noche" : " noches") : "La salida debe ser después de la llegada";
+  return n;
+}
+
+function enviar(h){
+  var nom = document.getElementById("nom").value.trim();
+  var mail = document.getElementById("mail").value.trim();
+  var n = calcular();
+  var err = document.getElementById("err");
+  if(nom.length < 3){ err.textContent = "Escribe tu nombre completo."; return; }
+  if(mail.indexOf("@") < 1 || mail.indexOf(".") < 0){ err.textContent = "Escribe un correo válido."; return; }
+  if(n < 1){ err.textContent = "Revisa tus fechas de llegada y salida."; return; }
+  var folio = "ACA-" + Math.floor(100000 + Math.random()*900000);
+  modal.innerHTML =
+    '<div class="ok"><div class="check">✅</div><h3>¡Reservación enviada!</h3>'+
+    '<p style="margin:12px 0;color:var(--suave)">Gracias, <b style="color:var(--texto)">'+nom.replace(/</g,"&lt;")+'</b>. Tu solicitud para <b style="color:var(--verde)">'+h.n+'</b> ('+n+(n===1?" noche":" noches")+') quedó registrada.</p>'+
+    '<div class="total">Folio: '+folio+'</div>'+
+    '<p style="color:var(--suave);font-size:.85rem;margin-bottom:16px">Esta es una demostración escolar: no se envía a ningún hotel real.</p>'+
+    '<button class="btn" id="fin">Cerrar</button></div>';
+  document.getElementById("fin").onclick = cerrar;
+}
+
+function cerrar(){ fondo.classList.remove("ver"); }
+fondo.onclick = function(e){ if(e.target === fondo) cerrar(); };
+document.addEventListener("keydown", function(e){ if(e.key === "Escape") cerrar(); });
+</script>
+</body>
+</html>
