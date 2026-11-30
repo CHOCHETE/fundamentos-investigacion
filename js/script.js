@@ -23,13 +23,98 @@ var fondo = document.getElementById("fondo");
 var modal = document.getElementById("modal");
 var hoy = new Date().toISOString().slice(0, 10);
 
+function animarTitulo() {
+  var titulo = document.querySelector(".titulo-animado");
+  if (!titulo) return;
+
+  var indice = 0;
+  function procesarNodo(nodo) {
+    if (nodo.nodeType === Node.TEXT_NODE) {
+      var fragmento = document.createDocumentFragment();
+      Array.from(nodo.textContent).forEach(function(letra) {
+        var span = document.createElement("span");
+        span.className = "char" + (letra === " " ? " espacio" : "");
+        span.style.setProperty("--letra", indice++);
+        span.setAttribute("aria-hidden", "true");
+        span.textContent = letra === " " ? "\u00a0" : letra;
+        fragmento.appendChild(span);
+      });
+      nodo.replaceWith(fragmento);
+    } else if (nodo.nodeType === Node.ELEMENT_NODE) {
+      Array.from(nodo.childNodes).forEach(procesarNodo);
+    }
+  }
+
+  Array.from(titulo.childNodes).forEach(procesarNodo);
+  titulo.setAttribute("aria-label", "Tu próxima historia empieza en Acapulco");
+  titulo.classList.add("animar");
+
+  window.setInterval(function() {
+    titulo.classList.remove("animar");
+    window.requestAnimationFrame(function() {
+      titulo.classList.add("animar");
+    });
+  }, 10000);
+}
+
+animarTitulo();
+
+function observarApariciones() {
+  var elementos = document.querySelectorAll(".razon, .titulo, .sub, .banner h2, .banner p, footer");
+  elementos.forEach(function(elemento) {
+    elemento.classList.add("revelar");
+  });
+
+  if (!("IntersectionObserver" in window)) {
+    elementos.forEach(function(elemento) { elemento.classList.add("visible"); });
+    return;
+  }
+
+  var observer = new IntersectionObserver(function(entradas) {
+    entradas.forEach(function(entrada) {
+      if (entrada.isIntersecting) {
+        entrada.target.classList.add("visible");
+        observer.unobserve(entrada.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  elementos.forEach(function(elemento) { observer.observe(elemento); });
+}
+
+observarApariciones();
+
+function revelarTarjetas() {
+  var tarjetas = document.querySelectorAll(".tarjeta:not(.observada)");
+  tarjetas.forEach(function(tarjeta, i) {
+    tarjeta.classList.add("revelar", "observada");
+    tarjeta.style.setProperty("--retraso", (i % 4) * 90 + "ms");
+  });
+
+  if (!("IntersectionObserver" in window)) {
+    tarjetas.forEach(function(tarjeta) { tarjeta.classList.add("visible"); });
+    return;
+  }
+
+  var observer = new IntersectionObserver(function(entradas) {
+    entradas.forEach(function(entrada) {
+      if (entrada.isIntersecting) {
+        entrada.target.classList.add("visible");
+        observer.unobserve(entrada.target);
+      }
+    });
+  }, { threshold: 0.08 });
+
+  tarjetas.forEach(function(tarjeta) { observer.observe(tarjeta); });
+}
+
 function dibujarLugares(filtro) {
   gridL.innerHTML = "";
   lugares.forEach(function(l) {
     if (filtro !== "todos" && l.t !== filtro) return;
     var c = document.createElement("div");
     c.className = "tarjeta";
-    c.innerHTML = '<div class="foto">' + l.e + '</div><div class="cuerpo"><span class="etiqueta">' + l.t + '</span><h3>' + l.n + '</h3><p>' + l.d + '</p><div class="extra">' + l.x + '</div><button class="link" aria-expanded="false">Ver más +</button></div>';
+    c.innerHTML = '<div class="foto"><span aria-hidden="true">' + l.e + '</span></div><div class="cuerpo"><span class="etiqueta">' + l.t + '</span><h3>' + l.n + '</h3><p>' + l.d + '</p><div class="extra">' + l.x + '</div><button class="link" aria-expanded="false">Ver más +</button></div>';
     c.querySelector(".link").onclick = function() {
       c.classList.toggle("abierta");
       this.setAttribute("aria-expanded", c.classList.contains("abierta"));
@@ -37,6 +122,7 @@ function dibujarLugares(filtro) {
     };
     gridL.appendChild(c);
   });
+  revelarTarjetas();
 }
 
 dibujarLugares("todos");
@@ -55,10 +141,11 @@ document.querySelectorAll(".filtro").forEach(function(b) {
 hoteles.forEach(function(h, i) {
   var c = document.createElement("div");
   c.className = "tarjeta";
-  c.innerHTML = '<div class="foto">' + h.e + '</div><div class="cuerpo"><div class="estrellas" aria-label="5 estrellas">★★★★★</div><h3>' + h.n + '</h3><p>' + h.d + '</p><div class="extra" style="display:block">' + h.x + '</div><button class="btn">Reservar</button></div>';
+  c.innerHTML = '<div class="foto"><span aria-hidden="true">' + h.e + '</span></div><div class="cuerpo"><div class="estrellas" aria-label="5 estrellas">★★★★★</div><h3>' + h.n + '</h3><p>' + h.d + '</p><div class="extra" style="display:block">' + h.x + '</div><button class="btn">Reservar</button></div>';
   c.querySelector(".btn").onclick = function() { abrirReserva(i); };
   gridH.appendChild(c);
 });
+revelarTarjetas();
 
 function abrirReserva(i) {
   var h = hoteles[i];
