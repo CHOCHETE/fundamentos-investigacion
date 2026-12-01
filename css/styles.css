@@ -469,26 +469,36 @@ nav a:not(.logo):focus-visible::after {
 
 .foto {
   height: 150px;
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
   background: linear-gradient(135deg, var(--verde-osc), var(--negro2));
-  font-size: 4rem;
 }
 
-.foto span {
-  display: inline-block;
-  transform-origin: center;
+.foto img {
+  display: none;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
-.tarjeta:hover .foto span {
-  animation: icono-flota .8s ease-in-out infinite alternate;
+.foto-placeholder {
+  padding: 12px;
+  color: var(--suave);
+  font-size: .9rem;
 }
 
-@keyframes icono-flota {
-  to {
-    transform: translateY(-7px) rotate(5deg) scale(1.08);
-  }
+.foto-placeholder small {
+  font-size: .75rem;
+}
+
+.foto.cargada .foto-placeholder {
+  display: none;
+}
+
+.foto.cargada img {
+  display: block;
 }
 
 .cuerpo {
@@ -511,6 +521,131 @@ nav a:not(.logo):focus-visible::after {
   margin: 8px 0 14px;
   color: var(--suave);
   font-size: .95rem;
+}
+
+.resenas {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--verde-osc);
+  text-align: left;
+}
+
+.resenas h4 {
+  margin-bottom: 6px;
+  color: var(--verde);
+  font-size: 1.05rem;
+}
+
+.resenas-toggle {
+  min-height: 44px;
+  padding: 8px 0;
+  background: none;
+  border: 0;
+  color: var(--verde);
+  cursor: pointer;
+  font-size: .95rem;
+  font-weight: bold;
+  text-align: left;
+}
+
+.resenas-toggle:hover,
+.resenas-toggle:focus-visible {
+  color: var(--texto);
+}
+
+.resenas-panel {
+  margin-top: 8px;
+}
+
+.resenas-panel[hidden] {
+  display: none;
+}
+
+.resenas-form input,
+.resenas-form select,
+.resenas-form textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 11px;
+  background: var(--negro);
+  border: 1px solid var(--verde-osc);
+  border-radius: 10px;
+  color: var(--texto);
+  font: inherit;
+}
+
+.resenas-form textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.resenas-form input:focus,
+.resenas-form select:focus,
+.resenas-form textarea:focus {
+  outline: 2px solid var(--verde);
+}
+
+.resenas-form .btn {
+  width: 100%;
+  margin-top: 14px;
+}
+
+.resenas-mensaje {
+  min-height: 1.2em;
+  margin: 8px 0;
+  color: var(--verde);
+  font-size: .85rem;
+}
+
+.resenas-mensaje.error {
+  color: #ff7b7b;
+}
+
+.lista-resenas {
+  display: grid;
+  gap: 10px;
+  margin-top: 12px;
+  list-style: none;
+}
+
+.sin-resenas,
+.resena {
+  padding: 12px;
+  background: var(--negro2);
+  border-radius: 10px;
+}
+
+.sin-resenas {
+  color: var(--suave);
+  font-size: .9rem;
+}
+
+.resena-encabezado {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.resena-encabezado strong {
+  overflow-wrap: anywhere;
+}
+
+.estrellas-resena {
+  color: var(--verde);
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+.resena p {
+  margin: 6px 0;
+  color: var(--texto);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.resena small {
+  color: var(--suave);
 }
 
 .link {
