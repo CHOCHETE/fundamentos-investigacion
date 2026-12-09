@@ -11,10 +11,10 @@ var lugares = [
 ];
 
 var hoteles = [
-  {id:"las-brisas", n:"Las Brisas Acapulco", foto:"fotos/las-brisas-acapulco.jpg", d:"Famoso por sus habitaciones con alberca privada y vistas espectaculares sobre la bahía.", x:"Icono del glamour acapulqueño, rodeado de naturaleza y miradores."},
-  {id:"banyan-tree", n:"Banyan Tree Cabo Marqués", foto:"fotos/banyan-tree-cabo-marques.jpg", d:"Villas de lujo con spa, vistas al Pacífico y mucha privacidad.", x:"Ideal para parejas y escapadas de descanso total."},
-  {id:"fairmont-princess", n:"Fairmont Acapulco Princess", foto:"fotos/fairmont-acapulco-princess.jpg", d:"Resort frente al mar con albercas, jardines y amplias áreas para toda la familia.", x:"Perfecto si quieres todo en un solo lugar: playa, alberca y restaurantes."},
-  {id:"hotel-encanto", n:"Hotel Encanto", foto:"fotos/hotel-encanto.jpg", d:"Hotel boutique con ambiente íntimo, diseño elegante y vista a la bahía.", x:"Para quienes buscan un trato personalizado y tranquilidad."}
+  {id:"las-brisas", n:"Las Brisas Acapulco", a:"5255 Carretera Escénica, Fraccionamiento Las Brisas, 39867 Acapulco, Guerrero, México", foto:"fotos/las-brisas-acapulco.jpg", d:"Famoso por sus habitaciones con alberca privada y vistas espectaculares sobre la bahía.", x:"Icono del glamour acapulqueño, rodeado de naturaleza y miradores."},
+  {id:"banyan-tree", n:"Banyan Tree Cabo Marqués", a:"Blvrd Cabo Marqués Lote 1, Punta Diamante, 39907 Acapulco de Juárez, Guerrero, México", foto:"fotos/banyan-tree-cabo-marques.jpg", d:"Villas de lujo con spa, vistas al Pacífico y mucha privacidad.", x:"Ideal para parejas y escapadas de descanso total."},
+  {id:"fairmont-princess", n:"Fairmont Acapulco Princess", a:"Costera de las Palmas, Colonia Granjas del Marqués, 39890 Acapulco, Guerrero, México", foto:"fotos/fairmont-acapulco-princess.jpg", d:"Resort frente al mar con albercas, jardines y amplias áreas para toda la familia.", x:"Perfecto si quieres todo en un solo lugar: playa, alberca y restaurantes."},
+  {id:"hotel-encanto", n:"Hotel Encanto", a:"Jacques Cousteau 51, Brisas del Marqués, 39887 Acapulco de Juárez, Guerrero, México", foto:"fotos/hotel-encanto.jpg", d:"Hotel boutique con ambiente íntimo, diseño elegante y vista a la bahía.", x:"Para quienes buscan un trato personalizado y tranquilidad."}
 ];
 
 /* Agrega aquí los eventos recurrentes de Acapulco. */
@@ -323,9 +323,31 @@ if (gridH) {
     var c = document.createElement("div");
     c.className = "tarjeta";
     c.innerHTML = '<div class="foto"><img src="' + h.foto + '" alt="Foto de ' + h.n + '" loading="eager"><span class="foto-placeholder" aria-hidden="true">Agrega la foto<br><small>' + h.foto + '</small></span></div><div class="cuerpo"><div class="estrellas" aria-label="5 estrellas">★★★★★</div><h3>' + h.n + '</h3><p>' + h.d + '</p><div class="extra" style="display:block">' + h.x + '</div><button class="btn">Reservar</button><section class="resenas" aria-labelledby="titulo-resenas-' + h.id + '"><h4 id="titulo-resenas-' + h.id + '">Reseñas de ' + h.n + '</h4><button class="resenas-toggle" type="button" aria-expanded="false">Reseñas (0) · Escribir</button><div class="resenas-panel" hidden><form class="resenas-form"><label for="nombre-' + h.id + '">Tu nombre</label><input class="resena-nombre" id="nombre-' + h.id + '" maxlength="60" required><label for="calificacion-' + h.id + '">Calificación</label><select class="resena-calificacion" id="calificacion-' + h.id + '"><option value="5">5 estrellas</option><option value="4">4 estrellas</option><option value="3">3 estrellas</option><option value="2">2 estrellas</option><option value="1">1 estrella</option></select><label for="comentario-' + h.id + '">Tu comentario</label><textarea class="resena-comentario" id="comentario-' + h.id + '" maxlength="500" rows="3" required></textarea><button class="btn" type="submit">Publicar reseña</button></form><p class="resenas-mensaje" role="status" aria-live="polite"></p><ul class="lista-resenas" aria-label="Reseñas de ' + h.n + '"></ul></div></section></div>';
+    var direccionHotel = document.createElement("dl");
+    direccionHotel.className = "detalles-evento hotel-direccion";
+    var filaDireccion = document.createElement("div");
+    var etiquetaDireccion = document.createElement("dt");
+    etiquetaDireccion.textContent = "Dirección";
+    var textoDireccion = document.createElement("dd");
+    textoDireccion.textContent = h.a;
+    filaDireccion.appendChild(etiquetaDireccion);
+    filaDireccion.appendChild(textoDireccion);
+    direccionHotel.appendChild(filaDireccion);
+
+    var enlaceMapa = document.createElement("a");
+    enlaceMapa.className = "btn hotel-maps-link";
+    enlaceMapa.href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(h.n + ", " + h.a);
+    enlaceMapa.target = "_blank";
+    enlaceMapa.rel = "noopener noreferrer";
+    enlaceMapa.textContent = "Ver ubicación en Google Maps";
+
+    var cuerpoHotel = c.querySelector(".cuerpo");
+    var botonReserva = c.querySelector("button.btn");
+    cuerpoHotel.insertBefore(direccionHotel, botonReserva);
+    cuerpoHotel.insertBefore(enlaceMapa, botonReserva);
     prepararFoto(c);
     prepararResenas(c, h);
-    c.querySelector(".btn").onclick = function() { abrirReserva(i); };
+    botonReserva.onclick = function() { abrirReserva(i); };
     gridH.appendChild(c);
   });
   revelarTarjetas();

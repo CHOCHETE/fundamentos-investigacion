@@ -1,19 +1,19 @@
 :root {
-  color-scheme: light;
-  --bosque: #2d6a4f;
-  --verde-hoja: #40916c;
-  --menta: #74c69d;
-  --turquesa: #52b8c5;
-  --amarillo-sol: #ffd166;
+  color-scheme: dark;
+  --bosque: #0077b6;
+  --verde-hoja: #00b4d8;
+  --menta: #90e0ef;
+  --turquesa: #00b4d8;
+  --amarillo-sol: #f4d35e;
   --blanco: #ffffff;
-  --negro: #f8fbf8;
-  --negro2: #edf7f2;
-  --panel: var(--blanco);
-  --verde: var(--bosque);
+  --negro: #000000;
+  --negro2: #04131d;
+  --panel: #071b28;
+  --verde: var(--menta);
   --verde2: var(--amarillo-sol);
   --verde-osc: var(--menta);
-  --texto: #183b2e;
-  --suave: #527263;
+  --texto: #ffffff;
+  --suave: #c1d5dd;
   box-sizing: border-box;
   padding-top: env(safe-area-inset-top, 0px);
   padding-bottom: env(safe-area-inset-bottom, 0px);
@@ -86,11 +86,13 @@ nav {
   width: 240px;
   max-height: calc(100vh - 32px);
   padding: 28px 20px;
-  background: linear-gradient(180deg, var(--blanco) 0%, var(--negro2) 100%);
-  border: 1px solid rgba(64, 145, 108, .32);
+  background: linear-gradient(145deg, rgba(7, 27, 40, .78), rgba(4, 19, 29, .54));
+  border: 1px solid rgba(144, 224, 239, .3);
   border-left: 0;
   border-radius: 0 20px 20px 0;
-  box-shadow: 8px 0 28px rgba(45, 106, 79, .1);
+  box-shadow: 8px 0 32px rgba(0, 0, 0, .28), inset 0 1px 0 rgba(255, 255, 255, .16);
+  backdrop-filter: blur(24px) saturate(170%);
+  -webkit-backdrop-filter: blur(24px) saturate(170%);
   overflow-y: auto;
   transform: translateY(-50%);
 }
@@ -106,7 +108,7 @@ nav {
 
 .logo:hover {
   transform: scale(1.06);
-  text-shadow: 0 0 18px rgba(45, 106, 79, .32);
+  text-shadow: 0 0 18px rgba(0, 119, 182, .32);
 }
 
 nav ul {
@@ -143,11 +145,13 @@ nav a:not(.logo) {
   width: 38px;
   height: 38px;
   place-items: center;
-  border: 1px solid rgba(64, 145, 108, .24);
+  border: 1px solid rgba(255, 255, 255, .2);
   border-radius: 50%;
-  background: rgba(255, 255, 255, .86);
-  color: var(--verde-hoja);
-  box-shadow: 0 5px 14px rgba(45, 106, 79, .08);
+  background: rgba(255, 255, 255, .08);
+  color: var(--menta);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), 0 5px 14px rgba(0, 0, 0, .2);
+  backdrop-filter: blur(12px) saturate(160%);
+  -webkit-backdrop-filter: blur(12px) saturate(160%);
   transition: background-color .2s ease, color .2s ease, transform .2s ease;
 }
 
@@ -181,14 +185,14 @@ nav a:not(.logo)::after {
 nav a:hover,
 nav a:focus-visible {
   color: var(--verde);
-  background: rgba(116, 198, 157, .2);
+  background: rgba(144, 224, 239, .2);
   transform: translateX(3px);
 }
 
 nav a:hover .nav-icon,
 nav a:focus-visible .nav-icon {
-  background: var(--verde);
-  color: var(--blanco);
+  background: var(--bosque);
+  color: var(--texto);
   transform: scale(1.04);
 }
 
@@ -208,27 +212,15 @@ nav a:not(.logo):focus-visible::after {
   align-items: center;
   justify-content: center;
   padding: 70px 6%;
-  background:
-    radial-gradient(circle at 75% 30%, rgba(82, 184, 197, .28), transparent 45%),
-    radial-gradient(circle at 10% 90%, rgba(255, 209, 102, .34), transparent 40%),
-    var(--negro);
+  background: url("../fotos/atardecer-acapulco.png") center 52% / cover no-repeat;
 }
 
-.hero::before,
 .hero::after {
   position: absolute;
   z-index: -1;
   inset: -25%;
   pointer-events: none;
   content: "";
-}
-
-.hero::before {
-  background:
-    radial-gradient(ellipse at 30% 40%, rgba(64, 145, 108, .2), transparent 32%),
-    radial-gradient(ellipse at 75% 65%, rgba(116, 198, 157, .28), transparent 30%);
-  filter: blur(18px);
-  animation: aurora-flota 12s ease-in-out infinite alternate;
 }
 
 .hero::after {
@@ -244,15 +236,6 @@ nav a:not(.logo):focus-visible::after {
   position: relative;
 }
 
-@keyframes aurora-flota {
-  from {
-    transform: translate3d(-3%, 2%, 0) scale(.96);
-  }
-  to {
-    transform: translate3d(3%, -2%, 0) scale(1.06);
-  }
-}
-
 @keyframes particulas-desplazan {
   to {
     background-position: 68px 68px;
@@ -264,6 +247,7 @@ nav a:not(.logo):focus-visible::after {
   margin-bottom: 12px;
   font-size: clamp(2.1rem, 5vw, 4rem);
   line-height: 1.06;
+  text-shadow: 0 3px 12px rgba(0, 0, 0, .75);
   text-wrap: balance;
 }
 
@@ -371,8 +355,9 @@ nav a:not(.logo):focus-visible::after {
 .hero p {
   max-width: 620px;
   margin: 20px 0 30px;
-  color: var(--suave);
+  color: #fff;
   font-size: clamp(1rem, 1.5vw, 1.15rem);
+  text-shadow: 0 2px 8px rgba(0, 0, 0, .85);
 }
 
 .acciones {
@@ -383,25 +368,30 @@ nav a:not(.logo):focus-visible::after {
 }
 
 .btn {
+  position: relative;
   display: inline-flex;
   min-height: 46px;
   align-items: center;
   justify-content: center;
-  background: var(--verde);
+  background: linear-gradient(135deg, rgba(0, 119, 182, .82), rgba(0, 180, 216, .62));
   color: #fff;
-  border: 0;
+  border: 1px solid rgba(255, 255, 255, .28);
   padding: 12px 26px;
   border-radius: 40px;
   font-weight: bold;
   font-size: 1rem;
   cursor: pointer;
   text-decoration: none;
-  transition: transform .2s, box-shadow .2s;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .34), 0 8px 24px rgba(0, 119, 182, .24);
+  backdrop-filter: blur(12px) saturate(150%);
+  -webkit-backdrop-filter: blur(12px) saturate(150%);
+  transition: transform .2s, box-shadow .2s, border-color .2s;
 }
 
 .btn:hover {
   transform: translateY(-3px);
-  box-shadow: 0 8px 24px rgba(45, 106, 79, .22);
+  border-color: rgba(255, 255, 255, .5);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .42), 0 12px 30px rgba(0, 119, 182, .34);
 }
 
 .btn:active {
@@ -409,9 +399,9 @@ nav a:not(.logo):focus-visible::after {
 }
 
 .btn.out {
-  background: var(--turquesa);
-  color: var(--texto);
-  border: 2px solid var(--turquesa);
+  background: linear-gradient(135deg, rgba(0, 180, 216, .76), rgba(144, 224, 239, .58));
+  color: var(--negro);
+  border: 1px solid rgba(255, 255, 255, .48);
 }
 
 .razones {
@@ -421,11 +411,14 @@ nav a:not(.logo):focus-visible::after {
 }
 
 .razon {
-  background: var(--panel);
-  border: 1px solid rgba(45, 106, 79, .14);
+  background: linear-gradient(145deg, rgba(255, 255, 255, .1), rgba(144, 224, 239, .035) 48%, rgba(0, 119, 182, .12)), rgba(7, 27, 40, .54);
+  border: 1px solid rgba(144, 224, 239, .2);
   border-radius: 16px;
   padding: 26px;
   text-align: center;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14), 0 12px 30px rgba(0, 0, 0, .2);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
 }
 
 .razon b {
@@ -441,7 +434,7 @@ nav a:not(.logo):focus-visible::after {
 
 .seccion-alterna {
   background:
-    linear-gradient(135deg, rgba(116, 198, 157, .2), rgba(82, 184, 197, .1)),
+    linear-gradient(135deg, rgba(144, 224, 239, .12), rgba(0, 180, 216, .1)),
     var(--negro2);
 }
 
@@ -455,20 +448,23 @@ nav a:not(.logo):focus-visible::after {
 
 .filtro {
   min-height: 44px;
-  background: var(--panel);
+  background: rgba(7, 27, 40, .56);
   color: var(--texto);
-  border: 1px solid var(--verde-osc);
+  border: 1px solid rgba(144, 224, 239, .28);
   padding: 8px 18px;
   border-radius: 30px;
   cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12);
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
   transition: transform .2s ease, background-color .2s ease, color .2s ease, border-color .2s ease;
 }
 
 .filtro.activo,
 .filtro:hover {
-  background: var(--verde);
+  background: var(--bosque);
   color: #fff;
-  border-color: var(--verde);
+  border-color: var(--bosque);
 }
 
 .filtro:hover {
@@ -495,17 +491,19 @@ nav a:not(.logo):focus-visible::after {
 
 .tarjeta {
   overflow: hidden;
-  background: var(--panel);
-  border: 1px solid rgba(45, 106, 79, .14);
+  background: linear-gradient(145deg, rgba(255, 255, 255, .1), rgba(144, 224, 239, .035) 48%, rgba(0, 119, 182, .12)), rgba(7, 27, 40, .54);
+  border: 1px solid rgba(144, 224, 239, .2);
   border-radius: 22px;
-  box-shadow: 0 8px 24px rgba(45, 106, 79, .07);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14), 0 12px 32px rgba(0, 0, 0, .24);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
   transition: transform .25s, border-color .25s, box-shadow .25s;
 }
 
 .tarjeta:hover {
   transform: translateY(-6px);
   border-color: var(--turquesa);
-  box-shadow: 0 16px 32px rgba(45, 106, 79, .14);
+  box-shadow: 0 16px 32px rgba(0, 119, 182, .22);
 }
 
 .tarjeta.revelar.visible:hover {
@@ -538,7 +536,7 @@ nav a:not(.logo):focus-visible::after {
 .razon:hover {
   transform: translateY(-7px) scale(1.02);
   border-color: var(--verde);
-  box-shadow: 0 14px 30px rgba(45, 106, 79, .12);
+  box-shadow: 0 14px 30px rgba(0, 119, 182, .2);
 }
 
 .razon b {
@@ -599,8 +597,8 @@ nav a:not(.logo):focus-visible::after {
   min-height: 150px;
   place-items: center;
   background:
-    radial-gradient(circle at 50% 100%, rgba(255, 209, 102, .3), transparent 55%),
-    linear-gradient(135deg, rgba(82, 184, 197, .24), var(--negro2));
+    radial-gradient(circle at 50% 100%, rgba(244, 211, 94, .3), transparent 55%),
+    linear-gradient(135deg, rgba(0, 180, 216, .24), var(--negro2));
   color: var(--verde);
   font-size: 4rem;
 }
@@ -610,7 +608,7 @@ nav a:not(.logo):focus-visible::after {
   margin-bottom: 10px;
   padding: 4px 10px;
   border-radius: 20px;
-  background: rgba(82, 184, 197, .12);
+  background: rgba(0, 180, 216, .12);
   color: var(--verde);
   font-size: .85rem;
   font-weight: bold;
@@ -625,9 +623,9 @@ nav a:not(.logo):focus-visible::after {
   margin: 0 auto 38px;
   padding: 24px;
   background: var(--panel);
-  border: 1px solid rgba(45, 106, 79, .17);
+  border: 1px solid rgba(0, 119, 182, .24);
   border-radius: 18px;
-  box-shadow: 0 12px 30px rgba(45, 106, 79, .07);
+  box-shadow: 0 12px 30px rgba(0, 119, 182, .12);
   text-align: left;
 }
 
@@ -720,6 +718,13 @@ nav a:not(.logo):focus-visible::after {
 .detalles-evento a:hover,
 .detalles-evento a:focus-visible {
   color: var(--verde);
+}
+
+.hotel-maps-link {
+  box-sizing: border-box;
+  justify-content: center;
+  margin-bottom: 12px;
+  width: 100%;
 }
 
 .evento-vacio {
@@ -920,7 +925,7 @@ nav a:not(.logo):focus-visible::after {
 }
 
 .banner {
-  background: linear-gradient(120deg, var(--amarillo-sol), var(--blanco), var(--menta), var(--turquesa), var(--verde-hoja));
+  background: linear-gradient(120deg, var(--amarillo-sol), var(--bosque), var(--verde-hoja), var(--turquesa));
   background-size: 240% 240%;
   border-top: 1px solid var(--verde);
   border-bottom: 1px solid var(--verde);
@@ -985,9 +990,12 @@ nav a:not(.logo):focus-visible::after {
   max-height: 92vh;
   overflow: auto;
   padding: 28px;
-  background: var(--negro2);
-  border: 1px solid var(--verde);
+  background: linear-gradient(145deg, rgba(255, 255, 255, .1), rgba(144, 224, 239, .04)), rgba(4, 19, 29, .76);
+  border: 1px solid rgba(144, 224, 239, .34);
   border-radius: 20px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .16), 0 24px 70px rgba(0, 0, 0, .42);
+  backdrop-filter: blur(24px) saturate(170%);
+  -webkit-backdrop-filter: blur(24px) saturate(170%);
 }
 
 .modal h3 {
@@ -1157,7 +1165,6 @@ footer {
     transform: none;
   }
 
-  .hero::before,
   .hero::after,
   .banner {
     animation: none !important;
@@ -1204,10 +1211,12 @@ footer {
     left: 0;
     width: min(80vw, 300px);
     padding: 18px;
-    background: rgba(255, 255, 255, .98);
-    border: 1px solid var(--verde-osc);
+    background: rgba(4, 19, 29, .72);
+    border: 1px solid rgba(144, 224, 239, .3);
     border-radius: 14px;
-    box-shadow: 0 12px 30px rgba(18, 56, 77, .16);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14), 0 16px 38px rgba(0, 0, 0, .42);
+    backdrop-filter: blur(24px) saturate(170%);
+    -webkit-backdrop-filter: blur(24px) saturate(170%);
   }
 
   nav.nav-abierto ul {
