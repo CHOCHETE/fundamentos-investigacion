@@ -17,8 +17,15 @@ var hoteles = [
   {id:"hotel-encanto", n:"Hotel Encanto", foto:"fotos/hotel-encanto.jpg", d:"Hotel boutique con ambiente íntimo, diseño elegante y vista a la bahía.", x:"Para quienes buscan un trato personalizado y tranquilidad."}
 ];
 
+/* Agrega aquí los eventos recurrentes de Acapulco. */
+var eventos = [
+  {n:"Toni Fest", fecha:"Fecha variable; consulta el anuncio de cada edición", icono:"🎶", d:"Festival para disfrutar de música y ambiente festivo en Acapulco. Revisa la programación anual para conocer fechas, sede y artistas."},
+  {n:"Fuegos artificiales de Año Nuevo", fecha:"Noche del 31 de diciembre", icono:"🎆", d:"La bahía se llena de luces para recibir el año nuevo. La realización y los horarios dependen de la programación de cada año."}
+];
+
 var gridL = document.getElementById("lugaresGrid");
 var gridH = document.getElementById("hotelesGrid");
+var gridE = document.getElementById("eventosGrid");
 var fondo = document.getElementById("fondo");
 var modal = document.getElementById("modal");
 var hoy = new Date().toISOString().slice(0, 10);
@@ -31,14 +38,24 @@ function animarTitulo() {
   function procesarNodo(nodo) {
     if (nodo.nodeType === Node.TEXT_NODE) {
       var fragmento = document.createDocumentFragment();
+      var palabra = document.createElement("span");
+      palabra.className = "palabra";
       Array.from(nodo.textContent).forEach(function(letra) {
         var span = document.createElement("span");
         span.className = "char" + (letra === " " ? " espacio" : "");
         span.style.setProperty("--letra", indice++);
         span.setAttribute("aria-hidden", "true");
         span.textContent = letra === " " ? "\u00a0" : letra;
-        fragmento.appendChild(span);
+        if (letra === " ") {
+          if (palabra.childNodes.length) fragmento.appendChild(palabra);
+          fragmento.appendChild(span);
+          palabra = document.createElement("span");
+          palabra.className = "palabra";
+        } else {
+          palabra.appendChild(span);
+        }
       });
+      if (palabra.childNodes.length) fragmento.appendChild(palabra);
       nodo.replaceWith(fragmento);
     } else if (nodo.nodeType === Node.ELEMENT_NODE) {
       Array.from(nodo.childNodes).forEach(procesarNodo);
@@ -111,6 +128,10 @@ function revelarTarjetas() {
 function prepararFoto(tarjeta) {
   var foto = tarjeta.querySelector(".foto");
   var imagen = foto.querySelector("img");
+  imagen.addEventListener("error", function() {
+    imagen.style.display = "none";
+    foto.classList.remove("cargada");
+  });
   imagen.addEventListener("load", function() {
     foto.classList.add("cargada");
   });
@@ -127,28 +148,76 @@ function dibujarLugares(filtro) {
     c.className = "tarjeta";
     c.innerHTML = '<div class="foto"><img src="' + l.foto + '" alt="Foto de ' + l.n + '" loading="lazy"><span class="foto-placeholder" aria-hidden="true">Agrega la foto<br><small>' + l.foto + '</small></span></div><div class="cuerpo"><span class="etiqueta">' + l.t + '</span><h3>' + l.n + '</h3><p>' + l.d + '</p><div class="extra">' + l.x + '</div><button class="link" aria-expanded="false">Ver más +</button></div>';
     prepararFoto(c);
-    c.querySelector(".link").onclick = function() {
+    var cuerpo = c.querySelector(".cuerpo");
+    var botonVerMas = c.querySelector(".link");
+    botonVerMas.onclick = function() {
       c.classList.toggle("abierta");
       this.setAttribute("aria-expanded", c.classList.contains("abierta"));
       this.textContent = c.classList.contains("abierta") ? "Ver menos −" : "Ver más +";
     };
+
+    var acciones = document.createElement("div");
+    acciones.className = "acciones-contacto";
+    acciones.appendChild(botonVerMas);
+
+    var mapa = document.createElement("a");
+    mapa.className = "btn out";
+    mapa.href = "https://www.google.com/maps/search/?api=1&query=" +
+      encodeURIComponent(l.n + ", Acapulco, Guerrero");
+    mapa.target = "_blank";
+    mapa.rel = "noopener noreferrer";
+    mapa.textContent = "Ver ubicación en Google Maps";
+    mapa.setAttribute("aria-label", "Ver " + l.n + " en Google Maps");
+    acciones.appendChild(mapa);
+    cuerpo.appendChild(acciones);
     gridL.appendChild(c);
   });
   revelarTarjetas();
 }
 
-dibujarLugares("todos");
-document.querySelectorAll(".filtro").forEach(function(b) {
-  b.onclick = function() {
-    document.querySelectorAll(".filtro").forEach(function(x) {
-      x.classList.remove("activo");
-      x.setAttribute("aria-pressed", "false");
-    });
-    b.classList.add("activo");
-    b.setAttribute("aria-pressed", "true");
-    dibujarLugares(b.dataset.f);
-  };
-});
+if (gridL) {
+  dibujarLugares("todos");
+  document.querySelectorAll(".filtro").forEach(function(b) {
+    b.onclick = function() {
+      document.querySelectorAll(".filtro").forEach(function(x) {
+        x.classList.remove("activo");
+        x.setAttribute("aria-pressed", "false");
+      });
+      b.classList.add("activo");
+      b.setAttribute("aria-pressed", "true");
+      dibujarLugares(b.dataset.f);
+    };
+  });
+}
+
+if (gridE) {
+  eventos.forEach(function(evento) {
+    var tarjeta = document.createElement("article");
+    tarjeta.className = "tarjeta";
+    var icono = document.createElement("div");
+    icono.className = "evento-icono";
+    icono.setAttribute("aria-hidden", "true");
+    icono.textContent = evento.icono;
+
+    var cuerpo = document.createElement("div");
+    cuerpo.className = "cuerpo";
+    var fecha = document.createElement("span");
+    fecha.className = "evento-fecha";
+    fecha.textContent = evento.fecha;
+    var titulo = document.createElement("h3");
+    titulo.textContent = evento.n;
+    var descripcion = document.createElement("p");
+    descripcion.textContent = evento.d;
+
+    cuerpo.appendChild(fecha);
+    cuerpo.appendChild(titulo);
+    cuerpo.appendChild(descripcion);
+    tarjeta.appendChild(icono);
+    tarjeta.appendChild(cuerpo);
+    gridE.appendChild(tarjeta);
+  });
+  revelarTarjetas();
+}
 
 function dibujarResenas(tarjeta, resenas) {
   var lista = tarjeta.querySelector(".lista-resenas");
@@ -249,16 +318,18 @@ function prepararResenas(tarjeta, hotel) {
   };
 }
 
-hoteles.forEach(function(h, i) {
-  var c = document.createElement("div");
-  c.className = "tarjeta";
-  c.innerHTML = '<div class="foto"><img src="' + h.foto + '" alt="Foto de ' + h.n + '" loading="lazy"><span class="foto-placeholder" aria-hidden="true">Agrega la foto<br><small>' + h.foto + '</small></span></div><div class="cuerpo"><div class="estrellas" aria-label="5 estrellas">★★★★★</div><h3>' + h.n + '</h3><p>' + h.d + '</p><div class="extra" style="display:block">' + h.x + '</div><button class="btn">Reservar</button><section class="resenas" aria-labelledby="titulo-resenas-' + h.id + '"><h4 id="titulo-resenas-' + h.id + '">Reseñas de ' + h.n + '</h4><button class="resenas-toggle" type="button" aria-expanded="false">Reseñas (0) · Escribir</button><div class="resenas-panel" hidden><form class="resenas-form"><label for="nombre-' + h.id + '">Tu nombre</label><input class="resena-nombre" id="nombre-' + h.id + '" maxlength="60" required><label for="calificacion-' + h.id + '">Calificación</label><select class="resena-calificacion" id="calificacion-' + h.id + '"><option value="5">5 estrellas</option><option value="4">4 estrellas</option><option value="3">3 estrellas</option><option value="2">2 estrellas</option><option value="1">1 estrella</option></select><label for="comentario-' + h.id + '">Tu comentario</label><textarea class="resena-comentario" id="comentario-' + h.id + '" maxlength="500" rows="3" required></textarea><button class="btn" type="submit">Publicar reseña</button></form><p class="resenas-mensaje" role="status" aria-live="polite"></p><ul class="lista-resenas" aria-label="Reseñas de ' + h.n + '"></ul></div></section></div>';
-  prepararFoto(c);
-  prepararResenas(c, h);
-  c.querySelector(".btn").onclick = function() { abrirReserva(i); };
-  gridH.appendChild(c);
-});
-revelarTarjetas();
+if (gridH) {
+  hoteles.forEach(function(h, i) {
+    var c = document.createElement("div");
+    c.className = "tarjeta";
+    c.innerHTML = '<div class="foto"><img src="' + h.foto + '" alt="Foto de ' + h.n + '" loading="eager"><span class="foto-placeholder" aria-hidden="true">Agrega la foto<br><small>' + h.foto + '</small></span></div><div class="cuerpo"><div class="estrellas" aria-label="5 estrellas">★★★★★</div><h3>' + h.n + '</h3><p>' + h.d + '</p><div class="extra" style="display:block">' + h.x + '</div><button class="btn">Reservar</button><section class="resenas" aria-labelledby="titulo-resenas-' + h.id + '"><h4 id="titulo-resenas-' + h.id + '">Reseñas de ' + h.n + '</h4><button class="resenas-toggle" type="button" aria-expanded="false">Reseñas (0) · Escribir</button><div class="resenas-panel" hidden><form class="resenas-form"><label for="nombre-' + h.id + '">Tu nombre</label><input class="resena-nombre" id="nombre-' + h.id + '" maxlength="60" required><label for="calificacion-' + h.id + '">Calificación</label><select class="resena-calificacion" id="calificacion-' + h.id + '"><option value="5">5 estrellas</option><option value="4">4 estrellas</option><option value="3">3 estrellas</option><option value="2">2 estrellas</option><option value="1">1 estrella</option></select><label for="comentario-' + h.id + '">Tu comentario</label><textarea class="resena-comentario" id="comentario-' + h.id + '" maxlength="500" rows="3" required></textarea><button class="btn" type="submit">Publicar reseña</button></form><p class="resenas-mensaje" role="status" aria-live="polite"></p><ul class="lista-resenas" aria-label="Reseñas de ' + h.n + '"></ul></div></section></div>';
+    prepararFoto(c);
+    prepararResenas(c, h);
+    c.querySelector(".btn").onclick = function() { abrirReserva(i); };
+    gridH.appendChild(c);
+  });
+  revelarTarjetas();
+}
 
 function abrirReserva(i) {
   var h = hoteles[i];
@@ -327,10 +398,12 @@ function cerrar() {
   fondo.classList.remove("ver");
 }
 
-fondo.onclick = function(e) {
-  if (e.target === fondo) cerrar();
-};
+if (fondo) {
+  fondo.onclick = function(e) {
+    if (e.target === fondo) cerrar();
+  };
 
-document.addEventListener("keydown", function(e) {
-  if (e.key === "Escape") cerrar();
-});
+  document.addEventListener("keydown", function(e) {
+    if (e.key === "Escape") cerrar();
+  });
+}

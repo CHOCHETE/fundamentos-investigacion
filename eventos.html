@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#2d6a4f">
+  <title>Agregar eventos · Acapulco</title>
+  <link rel="stylesheet" href="css/styles.css?v=10">
+  <script src="js/nav.js" defer></script>
+  <script src="js/eventos.js" defer></script>
+</head>
+<body>
+  <nav aria-label="Navegación principal">
+    <a class="logo" href="index.html" aria-label="Acapulco, inicio">ACAPULCO</a>
+    <button class="nav-toggle" id="navToggle" type="button" aria-controls="navLinks" aria-expanded="false" aria-label="Abrir navegación">☰</button>
+    <ul id="navLinks">
+      <li><a href="index.html#porque"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.64 5.64l2.12 2.12M16.24 16.24l2.12 2.12M18.36 5.64l-2.12 2.12M7.76 16.24l-2.12 2.12"/><circle cx="12" cy="12" r="4"/></svg></span><span class="nav-label">¿Por qué ir?</span></a></li>
+      <li><a href="index.html#lugares"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg></span><span class="nav-label">Lugares</span></a></li>
+      <li><a href="lista-eventos.html"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg></span><span class="nav-label">Eventos</span></a></li>
+      <li><a href="eventos.html"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M12 12v5M9.5 14.5h5"/></svg></span><span class="nav-label">Agregar evento</span></a></li>
+      <li><a href="hoteles.html"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 21V7l9-4 9 4v14M7 21v-6h10v6M7 11h3M14 11h3"/></svg></span><span class="nav-label">Hoteles</span></a></li>
+      <li><a href="emergencias.html"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s7-4.5 7-11V5l-7-2-7 2v5c0 6.5 7 11 7 11Z"/><path d="M12 8v7M8.5 11.5h7"/></svg></span><span class="nav-label">Emergencias</span></a></li>
+    </ul>
+  </nav>
+
+  <header class="hero">
+    <h1>Agenda de <span>eventos</span></h1>
+    <p>Registra festivales y celebraciones de Acapulco, como el Toni Fest o la gala de pirotecnia de Año Nuevo.</p>
+  </header>
+
+  <main>
+    <section id="registro">
+      <form class="formulario-evento" id="formularioEvento">
+        <h2>Agregar un <span>evento</span></h2>
+        <div class="campos-evento">
+          <div>
+            <label for="nombreEvento">Nombre del evento</label>
+            <input id="nombreEvento" name="nombre" maxlength="100" placeholder="Ej. Gala de pirotecnia de Año Nuevo" required>
+          </div>
+          <div>
+            <label for="fechaEvento">Fecha o temporada</label>
+            <input id="fechaEvento" name="fecha" maxlength="80" placeholder="Ej. Cada 31 de diciembre">
+          </div>
+          <div>
+            <label for="lugarEvento">Lugar</label>
+            <input id="lugarEvento" name="lugar" maxlength="120" placeholder="Ej. Bahía de Acapulco" required>
+          </div>
+          <div>
+            <label for="tipoTurismo">Tipo de turismo</label>
+            <select id="tipoTurismo" name="tipoTurismo" required>
+              <option value="">Selecciona una categoría</option>
+              <option>Sol y playa</option>
+              <option>Cultural</option>
+              <option>Entretenimiento</option>
+              <option>Gastronómico</option>
+              <option>Aventura</option>
+              <option>Naturaleza y ecoturismo</option>
+              <option>Familiar</option>
+              <option>Otro</option>
+            </select>
+          </div>
+          <div class="campo-evento-completo">
+            <label for="direccionEvento">Dirección</label>
+            <input id="direccionEvento" name="direccion" maxlength="200" placeholder="Calle, colonia o punto de referencia" required>
+          </div>
+          <div class="campo-evento-completo">
+            <label for="telefonoEvento">Teléfono de contacto (opcional)</label>
+            <input id="telefonoEvento" name="telefono" type="tel" autocomplete="tel" maxlength="20" pattern="[+0-9 ()-]{7,20}" title="Usa de 7 a 15 dígitos; puedes incluir +, espacios, paréntesis o guiones." placeholder="Ej. 744 123 4567">
+          </div>
+          <div class="campo-evento-completo">
+            <label for="actividadesEvento">Actividades o rutina del evento (opcional)</label>
+            <textarea id="actividadesEvento" name="actividades" maxlength="500" placeholder="Ej. Música en vivo y espectáculo de pirotecnia a medianoche"></textarea>
+          </div>
+        </div>
+        <button class="btn" type="submit">Guardar evento</button>
+        <p class="estado-eventos" id="estadoEventos" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section id="eventos-guardados" class="seccion-alterna">
+      <h2 class="titulo">Eventos <span>guardados</span></h2>
+      <p class="sub">Los eventos que agregues se guardan en este navegador.</p>
+      <div class="grid" id="listaEventos" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer><a class="link" href="index.html">Volver a la página principal</a></footer>
+</body>
+</html>
