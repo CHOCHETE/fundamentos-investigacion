@@ -603,6 +603,19 @@ nav a:not(.logo):focus-visible::after {
   font-size: 4rem;
 }
 
+.evento-imagen {
+  height: 180px;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.evento-imagen img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 .evento-fecha {
   display: inline-block;
   margin-bottom: 10px;

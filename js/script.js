@@ -19,8 +19,9 @@ var hoteles = [
 
 /* Agrega aquí los eventos recurrentes de Acapulco. */
 var eventos = [
-  {n:"Toni Fest", fecha:"Fecha variable; consulta el anuncio de cada edición", icono:"🎶", d:"Festival para disfrutar de música y ambiente festivo en Acapulco. Revisa la programación anual para conocer fechas, sede y artistas."},
-  {n:"Fuegos artificiales de Año Nuevo", fecha:"Noche del 31 de diciembre", icono:"🎆", d:"La bahía se llena de luces para recibir el año nuevo. La realización y los horarios dependen de la programación de cada año."}
+  {n:"Toni Fest", fecha:"Fecha variable; consulta el anuncio de cada edición", icono:"🎶", foto:"fotos/toni-fest-acapulco.png", d:"Festival de música y entretenimiento en Acapulco. Las fechas, sede y artistas cambian en cada edición; consulta su anuncio oficial para conocer la programación."},
+  {n:"Acamoto", fecha:"Fecha variable; consulta la convocatoria de cada edición", icono:"🏍️", foto:"fotos/acamoto-acapulco.png", d:"Encuentro mototurístico que reúne a motociclistas en Acapulco, con recorridos, exhibiciones y actividades de convivencia. Las rutas, sedes y el programa cambian cada edición; confirma los avisos de los organizadores y las autoridades locales."},
+  {n:"Fuegos artificiales de Año Nuevo", fecha:"Noche del 31 de diciembre", icono:"🎆", foto:"fotos/fuegos-artificiales-acapulco.png", d:"La bahía se llena de luces para recibir el año nuevo. La realización y los horarios dependen de la programación de cada año."}
 ];
 
 var gridL = document.getElementById("lugaresGrid");
@@ -195,9 +196,16 @@ if (gridE) {
     var tarjeta = document.createElement("article");
     tarjeta.className = "tarjeta";
     var icono = document.createElement("div");
-    icono.className = "evento-icono";
+    icono.className = evento.foto ? "evento-icono evento-imagen" : "evento-icono";
     icono.setAttribute("aria-hidden", "true");
-    icono.textContent = evento.icono;
+    if (evento.foto) {
+      var imagenEvento = document.createElement("img");
+      imagenEvento.src = evento.foto;
+      imagenEvento.alt = "";
+      icono.appendChild(imagenEvento);
+    } else {
+      icono.textContent = evento.icono;
+    }
 
     var cuerpo = document.createElement("div");
     cuerpo.className = "cuerpo";
